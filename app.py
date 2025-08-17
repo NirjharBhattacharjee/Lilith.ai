@@ -42,7 +42,7 @@ if user_input:
     reply_text = ""
     with st.chat_message("assistant"):
         placeholder = st.empty()
-        for chunk in chat(model="llama2", messages=convo, stream=True):
+        for chunk in chat(model="lilith-bot", messages=convo, stream=True):
             if "message" in chunk and "content" in chunk["message"]:
                 reply_text += chunk["message"]["content"]
                 placeholder.markdown(reply_text + "▌")
